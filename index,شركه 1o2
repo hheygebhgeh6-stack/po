@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noor & Sondos — Creative Team</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --bg2: #030303;
+    --bg3: #080808;
+    --white: #ffffff;
+    --white2: #f5f5f5;
+    --white3: #d4d4d4;
+    --blue: #2563eb;
+    --blue2: #3b82f6;
+    --blue3: #60a5fa;
+    --text: #ffffff;
+    --text2: #a3a3a3;
+    --text3: #525252;
+    --border: rgba(255,255,255,0.06);
+    --border2: rgba(37,99,235,0.3);
+    --card: rgba(255,255,255,0.02);
+    --radius: 0px;
+    --radius-sm: 0px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+
+  /* ── HERO ─────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 0 4rem;
+    position: relative;
+    z-index: 1;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-frame {
+    width: 280px;
+    height: 340px;
+    border: 2px solid var(--white);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+  }
+
+  .hero-frame-inner {
+    width: 220px;
+    height: 280px;
+    border: 1px solid var(--blue2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-initial {
+    font-family: 'Syne', sans-serif;
+    font-size: 5rem;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-accent-line {
+    position: absolute;
+    background: var(--blue);
+  }
+  .hero-accent-line.top { top: -1px; left: 20%; width: 60%; height: 2px; }
+  .hero-accent-line.bottom { bottom: -1px; left: 10%; width: 80%; height: 2px; }
+  .hero-accent-line.left { left: -1px; top: 15%; width: 2px; height: 70%; }
+  .hero-accent-line.right { right: -1px; top: 10%; width: 2px; height: 80%; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--blue3);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fade-up 0.6s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--blue);
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    margin-bottom: 1rem;
+    animation: fade-up 0.6s 0.1s ease both;
+    letter-spacing: -2px;
+    color: var(--white);
+  }
+
+  .hero-title-ar {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.3rem;
+    color: var(--text2);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    animation: fade-up 0.6s 0.2s ease both;
+  }
+
+  .hero-desc {
+    color: var(--text3);
+    max-width: 400px;
+    font-size: 0.9rem;
+    margin-bottom: 2.5rem;
+    animation: fade-up 0.6s 0.3s ease both;
+    line-height: 2;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 0px;
+    flex-wrap: wrap;
+    animation: fade-up 0.6s 0.4s ease both;
+  }
+
+  .btn {
+    padding: 16px 36px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 2px solid transparent;
+  }
+  .btn-primary {
+    background: var(--white);
+    color: #000;
+    border-color: var(--white);
+  }
+  .btn-primary:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
+  }
+  .btn-outline:hover { background: var(--white); color: #000; }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ──────────────────── */
+  section { padding: 5rem 0; position: relative; z-index: 1; border-bottom: 1px solid var(--border); }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--blue3);
+    margin-bottom: 1.5rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--blue);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+  }
+  .section-title .hl { color: var(--blue2); }
+  .section-sub {
+    color: var(--text2);
+    font-size: 1rem;
+    max-width: 500px;
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ─────────────────────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 2rem;
+  }
+
+  .info-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .info-item:hover { border-bottom-color: var(--blue); }
+  .info-item:hover .info-num { color: var(--blue); }
+
+  .info-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text3);
+    min-width: 30px;
+    transition: color 0.3s;
+  }
+  .info-label { font-size: 0.8rem; color: var(--text3); min-width: 80px; }
+  .info-value { font-size: 0.95rem; font-weight: 600; color: var(--white); }
+
+  .about-text p {
+    color: var(--text2);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    line-height: 2;
+  }
+  .about-text .quote-box {
+    border-right: 3px solid var(--blue);
+    padding: 1rem 1.5rem;
+    color: var(--white3);
+    font-weight: 500;
+    font-size: 0.95rem;
+    background: rgba(37,99,235,0.03);
+  }
+
+  /* ── SKILLS ────────────────────── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    margin-top: 2rem;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .skill-card {
+    background: var(--bg);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .skill-card:hover { background: var(--bg3); }
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .skill-card:hover::after { transform: scaleX(1); }
+
+  .skill-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .skill-card h4 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.5px; }
+  .skill-card span { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* ── SERVICES ──────────────────── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    margin-top: 2rem;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .svc-card {
+    background: var(--bg);
+    padding: 2.5rem 2rem;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .svc-card:hover { background: var(--bg3); }
+  .svc-card .svc-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--blue);
+    letter-spacing: 0.15em;
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+  .svc-card h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.5px; }
+  .svc-card p { font-size: 0.85rem; color: var(--text2); line-height: 1.8; }
+
+  /* ── TEAM ──────────────────────── */
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin-top: 2rem;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .team-card {
+    background: var(--bg);
+    padding: 2.5rem 2rem;
+    transition: all 0.3s;
+    position: relative;
+    text-align: center;
+  }
+  .team-card:hover { background: var(--bg3); }
+
+  .team-avatar {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 1.5rem;
+    border: 2px solid var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--white);
+    position: relative;
+  }
+  .team-card:nth-child(1) .team-avatar { border-color: var(--blue2); }
+  .team-card:nth-child(2) .team-avatar { border-color: var(--white); }
+
+  .team-card .team-role {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  .team-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -1px;
+  }
+  .team-card .team-phone {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--text2);
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+  .team-card .team-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 1px solid var(--blue);
+    padding-bottom: 4px;
+    transition: all 0.3s;
+  }
+  .team-card .team-contact:hover { color: var(--blue); border-bottom-color: var(--white); }
+
+  .team-services {
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 0;
+  }
+  .team-services p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+  }
+  .team-pills {
+    display: flex; flex-wrap: wrap; gap: 0px; justify-content: center;
+    border: 1px solid var(--border);
+  }
+  .team-pill {
+    background: transparent;
+    padding: 10px 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-right: 1px solid var(--border);
+    flex: 1;
+    min-width: 120px;
+  }
+  .team-pill:last-child { border-right: none; }
+
+  /* ── QR & LINK ─────────────────── */
+  .link-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin-top: 2rem;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .link-card {
+    background: var(--bg);
+    padding: 3rem 2rem;
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .link-card:hover { background: var(--bg3); }
+
+  .qr-box {
+    width: 130px; height: 130px;
+    margin: 0 auto 2rem;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .link-display {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 1rem 1.25rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--blue3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    word-break: break-all;
+    direction: ltr;
+  }
+
+  .copy-btn {
+    background: transparent;
+    border: 1px solid var(--white);
+    color: var(--white);
+    padding: 6px 14px;
+    font-size: 0.65rem;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.25s;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .copy-btn:hover { background: var(--white); color: #000; }
+
+  .link-card h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .link-card p { font-size: 0.85rem; color: var(--text2); }
+
+  /* ── SOCIAL ────────────────────── */
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    margin-top: 2rem;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .social-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--bg);
+    padding: 1.2rem 1.5rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.3s;
+  }
+  .social-card:hover { background: var(--bg3); }
+  .social-card:hover .social-arrow { opacity: 1; transform: translateX(0); }
+
+  .social-icon {
+    width: 40px; height: 40px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .social-info strong { display: block; font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 600; }
+  .social-info span { font-size: 0.75rem; color: var(--text3); }
+  .social-arrow {
+    margin-right: auto;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s;
+    color: var(--blue);
+    font-size: 1.2rem;
+  }
+
+  /* ── FOOTER ────────────────────── */
+  footer {
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  footer .footer-brand { 
+    font-family: 'Syne', sans-serif; 
+    font-size: 1.5rem; 
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -1px;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  footer p { color: var(--text3); font-size: 0.8rem; }
+  footer .footer-line {
+    width: 40px; height: 1px;
+    background: var(--blue);
+    margin: 1rem auto;
+  }
+
+  /* ── TOAST ─────────────────────── */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(120px);
+    background: var(--white);
+    color: #000;
+    padding: 0.8rem 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    z-index: 999;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 2px solid #000;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── RESPONSIVE ────────────────── */
+  @media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+    .hero-visual { order: -1; }
+    .hero-frame { width: 200px; height: 250px; }
+    .hero-frame-inner { width: 150px; height: 200px; }
+    .hero-initial { font-size: 3.5rem; }
+    .hero-desc { margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+    .about-grid, .link-grid, .team-grid { grid-template-columns: 1fr; }
+    section { padding: 3.5rem 0; }
+    .team-pills { flex-direction: column; }
+    .team-pill { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <div class="hero-accent-line top"></div>
+          <div class="hero-accent-line bottom"></div>
+          <div class="hero-accent-line left"></div>
+          <div class="hero-accent-line right"></div>
+          <div class="hero-frame-inner">
+            <span class="hero-initial">N&S</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="hero-badge">Creative Team</div>
+        <h1 class="hero-name">Noor &<br>Sondos</h1>
+        <p class="hero-title-ar">فريق إبداعي متكامل — تصميم جرافيك ومواقع</p>
+        <p class="hero-desc">
+          فريق مكون من مصممتين محترفات بنقدم خدمات تصميم مواقع CV، لينكات مخصصة، باركود QR، وصفحات سوشيال ميديا بجودة عالية وتسليم سريع.
+        </p>
+        <div class="hero-actions">
+          <a href="https://wa.me/201080954477" class="btn btn-primary" target="_blank">
+            WhatsApp Noor
+          </a>
+          <a href="https://wa.me/2011153345021" class="btn btn-outline" target="_blank">
+            WhatsApp Sondos
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">البيانات</div>
+    <h2 class="section-title">معلومات <span class="hl">الفريق</span></h2>
+
+    <div class="about-grid">
+      <ul class="info-list">
+        <li class="info-item">
+          <span class="info-num">01</span>
+          <span class="info-label">الفريق</span>
+          <span class="info-value">Noor & Sondos</span>
+        </li>
+        <li class="info-item">
+          <span class="info-num">02</span>
+          <span class="info-label">نور</span>
+          <span class="info-value">01080954477</span>
+        </li>
+        <li class="info-item">
+          <span class="info-num">03</span>
+          <span class="info-label">سندس</span>
+          <span class="info-value">011153345021</span>
+        </li>
+        <li class="info-item">
+          <span class="info-num">04</span>
+          <span class="info-label">التخصص</span>
+          <span class="info-value">تصميم جرافيك ومواقع — سوشيال ميديا</span>
+        </li>
+      </ul>
+
+      <div class="about-text">
+        <p>
+          فريق <strong>Noor & Sondos</strong> هو تيم إبداعي متكامل مكون من مصممتين محترفات. بنجمع بين الخبرة في تصميم الجرافيك والمواقع الإلكترونية والسوشيال ميديا.
+        </p>
+        <p>
+          بنقدم خدمات مواقع CV احترافية، لينكات مخصصة، باركود QR جاهز للطباعة، وتصميم صفحات السوشيال ميديا — كل ده بجودة عالية وتسليم سريع في نفس اليوم.
+        </p>
+        <div class="quote-box">
+          ⚡ تسليم سريع · جودة احترافية · إبداع · دعم متواصل
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SKILLS ═══════════════ -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">المهارات</div>
+    <h2 class="section-title">الأدوات <span class="hl">والتقنيات</span></h2>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="skill-icon">🎨</span>
+        <h4>Photoshop</h4>
+        <span>متقدم</span>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">✏️</span>
+        <h4>Illustrator</h4>
+        <span>متقدم</span>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🖌️</span>
+        <h4>Figma</h4>
+        <span>متوسط</span>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">💻</span>
+        <h4>HTML & CSS</h4>
+        <span>متوسط</span>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">📱</span>
+        <h4>سوشيال ميديا</h4>
+        <span>متقدم</span>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🔗</span>
+        <h4>QR & لينكات</h4>
+        <span>متقدم</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section id="services">
+  <div class="container">
+    <div class="section-label">الخدمات</div>
+    <h2 class="section-title">اللي <span class="hl">بنقدمه</span></h2>
+    <p class="section-sub">خدمات احترافية من Noor & Sondos — كل حاجة للظهور الرقمي</p>
+
+    <div class="services-grid">
+      <div class="svc-card">
+        <span class="svc-num">/01</span>
+        <h3>مواقع CV شخصية</h3>
+        <p>تصميم صفحة CV احترافية بتصميم فريد يعكس شخصيتك ومجالك</p>
+      </div>
+      <div class="svc-card">
+        <span class="svc-num">/02</span>
+        <h3>روابط مخصصة</h3>
+        <p>لينك قصير باسمك أو نشاطك — سهل تشاركه في أي منصة</p>
+      </div>
+      <div class="svc-card">
+        <span class="svc-num">/03</span>
+        <h3>باركود QR</h3>
+        <p>باركود احترافي جاهز للطباعة على الكارت الشخصي أو CV</p>
+      </div>
+      <div class="svc-card">
+        <span class="svc-num">/04</span>
+        <h3>تصميم سوشيال ميديا</h3>
+        <p>بروفايلات وصفحات موحدة لانستجرام ولينكدان وفيسبوك</p>
+      </div>
+      <div class="svc-card">
+        <span class="svc-num">/05</span>
+        <h3>هوية بصرية</h3>
+        <p>لوجو، ألوان، خطوط — هوية كاملة لعلامتك التجارية</p>
+      </div>
+      <div class="svc-card">
+        <span class="svc-num">/06</span>
+        <h3>تسليم سريع</h3>
+        <p>الفريق كله بيشتغل — غالباً هتستلم شغلك في نفس اليوم</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TEAM ═══════════════ -->
+<section id="team">
+  <div class="container">
+    <div class="section-label">أعضاء الفريق</div>
+    <h2 class="section-title">تعرف على <span class="hl">Noor & Sondos</span></h2>
+    <p class="section-sub">فريق إبداعي متكامل — مع بعض بنقدم خدمة أسرع وأقوى</p>
+
+    <div class="team-grid">
+      <!-- Noor -->
+      <div class="team-card">
+        <div class="team-avatar">N</div>
+        <span class="team-role">Team Partner</span>
+        <h3>Noor</h3>
+        <span class="team-phone">01080954477</span>
+        <a href="https://wa.me/201080954477" class="team-contact" target="_blank">WhatsApp →</a>
+      </div>
+
+      <!-- Sondos -->
+      <div class="team-card">
+        <div class="team-avatar">S</div>
+        <span class="team-role">Creative Designer</span>
+        <h3>Sondos Mohamad</h3>
+        <span class="team-phone">011153345021</span>
+        <a href="https://wa.me/2011153345021" class="team-contact" target="_blank">WhatsApp →</a>
+      </div>
+    </div>
+
+    <div class="team-services">
+      <p>خدماتنا مع بعض</p>
+      <div class="team-pills">
+        <span class="team-pill">🔗 لينكات</span>
+        <span class="team-pill">📱 باركود</span>
+        <span class="team-pill">🎨 سوشيال</span>
+        <span class="team-pill">🌐 مواقع CV</span>
+      </div>
+      <p style="margin-top:1.5rem; color: var(--blue3); font-weight:600; font-family:'Space Mono',monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em;">
+        ⚡ تسليم سريع — غالباً نفس اليوم
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ QR & LINK ═══════════════ -->
+<section id="cv-link">
+  <div class="container">
+    <div class="section-label">لينك وباركود</div>
+    <h2 class="section-title">رابط CV <span class="hl">+ QR كود</span></h2>
+
+    <div class="link-grid">
+      <div class="link-card">
+        <div class="qr-box">
+          <svg viewBox="0 0 100 100" width="110" height="110" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="5" width="38" height="38" fill="none" stroke="#000" stroke-width="4"/>
+            <rect x="13" y="13" width="22" height="22" fill="#000"/>
+            <rect x="57" y="5" width="38" height="38" fill="none" stroke="#000" stroke-width="4"/>
+            <rect x="65" y="13" width="22" height="22" fill="#000"/>
+            <rect x="5" y="57" width="38" height="38" fill="none" stroke="#000" stroke-width="4"/>
+            <rect x="13" y="65" width="22" height="22" fill="#000"/>
+            <rect x="57" y="57" width="8" height="8" fill="#2563eb"/>
+            <rect x="70" y="57" width="8" height="8" fill="#000"/>
+            <rect x="83" y="57" width="12" height="8" fill="#000"/>
+            <rect x="57" y="70" width="12" height="8" fill="#000"/>
+            <rect x="75" y="70" width="8" height="8" fill="#2563eb"/>
+            <rect x="88" y="70" width="7" height="8" fill="#000"/>
+            <rect x="57" y="83" width="8" height="12" fill="#2563eb"/>
+            <rect x="70" y="83" width="12" height="12" fill="#000"/>
+            <rect x="88" y="83" width="7" height="12" fill="#000"/>
+          </svg>
+        </div>
+        <h3>باركود الفريق</h3>
+        <p>امسح الباركود يوصلك لموقع CV مباشرة</p>
+      </div>
+
+      <div class="link-card">
+        <div style="margin-bottom:2rem; text-align:right;">
+          <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--text3); margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:0.1em;">رابط CV</div>
+          <div class="link-display">
+            <span>noor-sondos.cv</span>
+            <button class="copy-btn" onclick="copyLink()">نسخ</button>
+          </div>
+          <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--text3); margin:1.2rem 0 0.5rem; text-transform:uppercase; letter-spacing:0.1em;">لينك بديل</div>
+          <div class="link-display">
+            <span>1o2.com/noor-sondos</span>
+            <button class="copy-btn" onclick="copyLink()">نسخ</button>
+          </div>
+        </div>
+        <h3>رابط قصير وسهل</h3>
+        <p>شاركه في السوشيال ميديا أو اطبعه على CV الورقي</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SOCIAL ═══════════════ -->
+<section id="social">
+  <div class="container">
+    <div class="section-label">تواصل</div>
+    <h2 class="section-title">السوشيال <span class="hl">ميديا</span></h2>
+
+    <div class="social-grid">
+      <a href="https://wa.me/201080954477" class="social-card" target="_blank">
+        <div class="social-icon">💬</div>
+        <div class="social-info">
+          <strong>Noor — WhatsApp</strong>
+          <span>01080954477</span>
+        </div>
+        <span class="social-arrow">→</span>
+      </a>
+      <a href="https://wa.me/2011153345021" class="social-card" target="_blank">
+        <div class="social-icon">💬</div>
+        <div class="social-info">
+          <strong>Sondos — WhatsApp</strong>
+          <span>011153345021</span>
+        </div>
+        <span class="social-arrow">→</span>
+      </a>
+      <a href="https://instagram.com/" class="social-card" target="_blank">
+        <div class="social-icon">📷</div>
+        <div class="social-info">
+          <strong>Instagram</strong>
+          <span>معرض الأعمال</span>
+        </div>
+        <span class="social-arrow">→</span>
+      </a>
+      <a href="https://linkedin.com/in/" class="social-card" target="_blank">
+        <div class="social-icon">💼</div>
+        <div class="social-info">
+          <strong>LinkedIn</strong>
+          <span>الملف الشخصي</span>
+        </div>
+        <span class="social-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <span class="footer-brand">Noor & Sondos</span>
+  <div class="footer-line"></div>
+  <p>Creative Team — Graphic · Web · Social Media</p>
+  <p style="margin-top:4px;">📞 Noor: 01080954477 | Sondos: 011153345021</p>
+</footer>
+
+<!-- ═══════════════ TOAST ═══════════════ -->
+<div class="toast" id="toast">✓ Copied</div>
+
+<script>
+  function copyLink() {
+    navigator.clipboard.writeText('https://noor-sondos.cv').catch(() => {});
+    showToast('✓ Link copied');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  const sections = document.querySelectorAll('section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.05 });
+
+  sections.forEach(s => {
+    if (!s.classList.contains('hero')) {
+      s.style.opacity = '0';
+      s.style.transform = 'translateY(35px)';
+      s.style.transition = 'opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+      observer.observe(s);
+    }
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تيتانز للحلول الرقمية | Titans Digital Agency</title>
+    <style>
+        /* ريسيت كامل وتجهيز السايل */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #06060f;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* 🌌 خلفيات نيون متحركة بدقة 4K فائقة السلاسة */
+        .neon-bg-1, .neon-bg-2 {
+            position: fixed;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.35;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .neon-bg-1 {
+            background: radial-gradient(circle, #00f2fe 0%, #4facfe 100%);
+            top: -15%;
+            right: -10%;
+            animation: moveGlow1 20s infinite alternate ease-in-out;
+        }
+
+        .neon-bg-2 {
+            background: radial-gradient(circle, #7f00ff 0%, #ff007f 100%);
+            bottom: -15%;
+            left: -10%;
+            animation: moveGlow2 25s infinite alternate ease-in-out;
+        }
+
+        @keyframes moveGlow1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-150px, 200px) scale(1.3); }
+        }
+
+        @keyframes moveGlow2 {
+            0% { transform: translate(0, 0) scale(1.2); }
+            100% { transform: translate(200px, -150px) scale(0.8); }
+        }
+
+        /* 📱 الهيدر الشفاف الاحترافي */
+        header {
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(15px);
+            background: rgba(6, 6, 15, 0.7);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #00f2fe, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            color: #a0aec0;
+            text-decoration: none;
+            margin-right: 25px;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00f2fe;
+        }
+
+        /* 🎯 السكشن الرئيسي (البطل) */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 70px 8% 40px 8%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.3;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(45deg, #00f2fe, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #a0aec0;
+            max-width: 750px;
+            margin: 0 auto 50px auto;
+            line-height: 1.7;
+        }
+
+        /* 👥 كروت الفريق الاحترافية */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 40px 30px;
+            backdrop-filter: blur(12px);
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 242, 254, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 242, 254, 0.1);
+        }
+
+        .team-card h3 {
+            font-size: 26px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .team-card .badge {
+            display: inline-block;
+            font-size: 13px;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-back { background: rgba(0, 242, 254, 0.1); color: #00f2fe; }
+        .badge-front { background: rgba(255, 0, 127, 0.1); color: #ff007f; }
+
+        .team-card p {
+            font-size: 15px;
+            color: #a0aec0;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* 💼 أقسام الشغل بطريقة حلوة جداً */
+        .work-sections {
+            padding: 80px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #00f2fe, #ff007f);
+            margin: 15px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .services-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 35px 25px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: scale(1.03);
+        }
+
+        .service-card .icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h4 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: #a0aec0;
+            line-height: 1.6;
+        }
+
+        /* 📸 معرض تقليب صور الشغل بطريقة شيك (Slider) */
+        .slider-section {
+            padding: 40px 8% 80px 8%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .slider-wrapper {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .slide-item {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            display: flex;
+            align-items: flex-end;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide-item.active {
+            opacity: 1;
+        }
+
+        /* كابشن شيك فوق الصورة */
+        .slide-caption {
+            background: linear-gradient(transparent, rgba(6, 6, 15, 0.95));
+            padding: 40px;
+            width: 100%;
+            text-align: right;
+        }
+
+        .slide-caption h3 {
+            font-size: 24px;
+            color: #00f2fe;
+            margin-bottom: 8px;
+        }
+
+        .slide-caption p {
+            font-size: 15px;
+            color: #e2e8f0;
+        }
+
+        /* أزرار تقليب الصور */
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(6, 6, 15, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .slider-btn:hover {
+            background: #00f2fe;
+            color: #06060f;
+            border-color: #00f2fe;
+        }
+
+        .btn-prev { right: 20px; }
+        .btn-next { left: 20px; }
+
+        /* 📞 أزرار وحركة الاتصال السريع */
+        .cta-container {
+            text-align: center;
+            padding: 40px 8%;
+        }
+
+        .btn-call {
+            display: inline-block;
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            color: #06060f;
+            font-weight: bold;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 18px;
+            box-shadow: 0 5px 20px rgba(0, 242, 254, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-call:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 242, 254, 0.6);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #4a5568;
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- مؤثرات الإضاءة الـ 4K المتحركة -->
+    <div class="neon-bg-1"></div>
+    <div class="neon-bg-2"></div>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="logo">TITANS DIGITAL</div>
+        <div class="nav-links">
+            <a href="#team">الفريق</a>
+            <a href="#services">خدماتنا</a>
+            <a href="#portfolio">معرض الأعمال</a>
+        </div>
+    </header>
+
+    <!-- السكشن الرئيسي و كروت التعارف -->
+    <section class="hero" id="team">
+        <h1>فريق <span>تيتانز للحلول الرقمية</span></h1>
+        <p>مرحباً بكم في منصتنا الخاصة. نحن شريكان في التكويد والتصميم البرمجي الاحترافي؛ نقوم بتحويل رؤيتكم وأفكاركم إلى مشاريع ديجيتال سينمائية فائقة السرعة والقوة لتطوير أعمالكم.</p>
+        
+        <div class="team-grid">
+            <!-- كارت نور -->
+            <div class="team-card">
+                <h3>نور</h3>
+                <div class="badge badge-back">Full-Stack Developer</div>
+                <p>مسؤول عن بناء الهياكل البرمجية المعقدة والـ Logics الخلفية للمواقع (Back-End)، إلى جانب كتابة السكربتات الذكية والحلول الحسابية السريعة التي تضمن استقرار السيرفرات وجودتها بالكامل تحت أي ضغط.</p>
+            </div>
+
+            <!-- كارت الشريكة -->
+            <div class="team-card">
+                <h3>الشريكة</h3>
+                <div class="badge badge-front">Front-End & UI/UX Designer</div>
+                <p>متخصصة في تحويل الأكواد البرمجية إلى لوحات بصرية ساحرة للمستخدمين (Front-End)، وتنسيق واجهات المنيوهات والعيادات بأعلى شياكة وألوان متناسقة وعصرية لتخلق انطباعاً مبهراً للعملاء من اللحظة الأولى.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 💼 أقسام الشغل بطريقة حلوة جداً -->
+    <section class="work-sections" id="services">
+        <h2 class="section-title">أقسام خدماتنا الذكية</h2>
+        <div class="services-layout">
+            <div class="service-card">
+                <div class="icon">🍔</div>
+                <h4>Smart QR Menu</h4>
+                <p>تصميم منيوهات تفاعلية رقمية ذكية للمطاعم والكافيهات لتسهيل أوردرات الـ Delivery والـ Takeaway بلمسة واحدة.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">🩺</div>
+                <h4>Medical Landings</h4>
+                <p>صفحات ويب مودرن مخصصة للعيادات والمراكز الطبية لزيادة البرستيج وتنظيم كشوفات وحجوزات المرضى بشكل سلس.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">📈</div>
+                <h4>Business Galleries</h4>
+                <p>تطوير معارض أعمال رقمية فاخرة لعرض المشاريع الكبرى والهندسية بأسلوب ديجيتال بروفيشينال يملى العين.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📸 معرض تقليب الصور بطريقة شيك جداً -->
+    <section class="slider-section" id="portfolio">
+        <h2 class="section-title">معرض أعمال الوكالة</h2>
+        <div class="slider-wrapper">
+            <!-- أزرار التقليب -->
+            <button class="slider-btn btn-prev" onclick="changeSlide(1)">❯</button>
+            <button class="slider-btn btn-next" onclick="changeSlide(-1)">❮</button>
+
+            <!-- الشريحة 1 (منيو المطاعم) -->
+            <div class="slide-item active" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1000&auto=format&fit=crop');">
+                <div class="slide-caption">
+                    <h3>منظومة الـ QR Menu للمطاعم والكافيهات</h3>
+                    <p>سيستم ديجيتال سريع يتيح للزبائن تصفح الأطباق والطلب الفوري لتقليل تكاليف الطباعة المكررة.</p>
+                </div>
+            </div>
+
+            <!-- الشريحة 2 (سيستم العيادات) -->
+            <div class="slide-item" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=1000&auto=format&fit=crop');">
+                <div class="slide-caption">
+                    <h3>الصفحات التعريفية الطبية الحديثة</h3>
+                    <p>بناء برستيج رقمي متكامل للأطباء والعيادات لتسهيل وصول المراجعين لمواعيد العمل وموقع العيادة.</p>
+                </div>
+            </div>
+
+            <!-- الشريحة 3 (الخلفية والمصنع) -->
+            <div class="slide-item" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1000&auto=format&fit=crop');">
+                <div class="slide-caption">
+                    <h3>برمجة وحلول بأحدث لغات التكويد</h3>
+                    <p>نعمل باستخدام بيئات تطوير عالمية مثل VS Code لضمان خروج الكود متقفل بالملي على الفرازة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📞 زرار الاتصال الفوري برقمك المكتوب -->
+    <div class="cta-container">
+        <a href="tel:+201080954477" class="btn-call">تواصل معنا فوراً: 01080954477</a>
+    </div>
+
+    <footer>
+        جميع الحقوق محفوظة © 2026 | تم التطوير والتصميم بواسطة فريق Titans Digital 🚀
+    </footer>
+
+    <!-- 🧠 جافا سكربت لتشغيل سلايدر تقليب الصور الشيك -->
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide-item');
+
+        function changeSlide(direction) {
+            slides[currentSlideIndex].classList.remove('active');
+            currentSlideIndex += direction;
+
+            if (currentSlideIndex >= slides.length) {
+                currentSlideIndex = 0;
+            } else if (currentSlideIndex < 0) {
+                currentSlideIndex = slides.length - 1;
+            }
+
+            slides[currentSlideIndex].classList.add('active');
+        }
+
+        // تقليب تلقائي كل 5 ثواني عشان يدّي منظر سينمائي رائع للموقع
+        setInterval(() => {
+            changeSlide(1);
+        }, 5000);
+    </script>
+</body>
+</html>
